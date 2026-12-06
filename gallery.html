@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>精彩瞬间 - 百团大战 · 学生社团联合会</title>
+  <meta name="description" content="社团活动精彩瞬间图库：舞台演出、比赛竞技、日常训练、作品展示、公益出行，点击图片进入灯箱浏览。">
+  <!-- 外部样式表：全局 + 本页 -->
+  <link rel="stylesheet" href="css/style.css?v=20261206i">
+  <link rel="stylesheet" href="css/gallery.css?v=20261206i">
+</head>
+<body>
+
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <!-- ================= 导航栏 ================= -->
+  <!-- 导航栏：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- ================= 页面横幅 ================= -->
+  <section class="page-hero page-hero--green">
+    <div class="container">
+      <p class="crumbs">当前位置：<a href="index.html">首页</a> / 精彩瞬间</p>
+      <h1>快门定格的，<em>都是热爱</em></h1>
+      <p class="page-desc">点击任意照片进入灯箱模式，支持左右方向键翻页、Esc 关闭</p>
+    </div>
+  </section>
+
+  <!-- ================= 分类筛选 + 瀑布流 ================= -->
+  <section class="section gallery-main">
+    <div class="container">
+
+      <!-- 主题筛选标签（含全部），由 gallery.js 渲染 -->
+      <div class="filter-bar" id="gFilterBar"></div>
+
+      <!-- 按社团筛选（第二维度），由 gallery.js 渲染 -->
+      <div class="club-filter-bar" id="gClubBar"></div>
+
+      <!-- 筛选结果统计 -->
+      <p class="result-count" id="gCount"></p>
+
+      <!-- 瀑布流：CSS 多列布局实现，由 gallery.js 渲染 -->
+      <div class="masonry" id="masonry"></div>
+    </div>
+  </section>
+
+  <!-- ================= 灯箱（点击图片放大浏览） ================= -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" title="关闭 (Esc)" aria-label="关闭灯箱">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" title="上一张 (←)" aria-label="上一张照片">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="">
+      <figcaption>
+        <span id="lbTitle"></span>
+        <span class="lb-count" id="lbCount"></span>
+      </figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" title="下一张 (→)" aria-label="下一张照片">›</button>
+  </div>
+
+  <!-- ================= 页脚 ================= -->
+  <!-- 页脚：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <footer class="footer" id="siteFooter"></footer>
+
+  <script src="js/data.js?v=20261206i"></script>
+  <script src="js/main.js?v=20261206i"></script>
+  <script src="js/gallery.js?v=20261206i"></script>
+</body>
+</html>

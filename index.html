@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>百团大战 · 学生社团联合会 —— 首页</title>
+  <meta name="description" content="学生社团联合会官方门户：17 大社团、百团大战纳新季、活动风采与精彩瞬间。">
+  <!-- 外部样式表：全局样式 + 首页专属样式 -->
+  <link rel="stylesheet" href="css/style.css?v=20261206i">
+  <link rel="stylesheet" href="css/index.css?v=20261206i">
+</head>
+<body>
+
+  <!-- 全局极光背景（三团漂浮光斑） -->
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <!-- ================= 顶部滚动公告条（无缝文字滚动） ================= -->
+  <div class="ticker-bar">
+    <span class="ticker-label">📢 公告</span>
+    <div class="ticker-viewport">
+      <!-- 内容由 index.js 根据 SITE.ticker 渲染两遍，实现无缝循环滚动 -->
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+    <a class="ticker-more" href="join.html">去报名 →</a>
+  </div>
+
+  <!-- ================= 导航栏 ================= -->
+  <!-- 导航栏：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- ================= 首屏：全屏轮播图 =================
+       图片与文案来自 data.js 的 SITE.banners，由 index.js 渲染 -->
+  <section class="hero" id="hero">
+    <div class="slides" id="heroSlides"></div>
+    <div class="hero-mask"></div>
+    <div class="hero-content container">
+      <p class="hero-tag" id="heroTag"></p>
+      <h1 class="hero-title" id="heroTitle"></h1>
+      <p class="hero-sub" id="heroSub"></p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="join.html">🚀 立即入团</a>
+        <a class="btn btn-ghost" href="clubs.html">逛逛 17 个社团</a>
+      </div>
+    </div>
+    <!-- 轮播控制：左右箭头 + 指示点（index.js 生成） -->
+    <button class="hero-arrow prev" id="heroPrev" title="上一张">‹</button>
+    <button class="hero-arrow next" id="heroNext" title="下一张">›</button>
+    <div class="hero-dots" id="heroDots"></div>
+    <!-- 底部向下滚动提示 -->
+    <div class="scroll-hint">∨</div>
+  </section>
+
+  <!-- ================= 数据统计带（数字滚动动画） ================= -->
+  <section class="stats-band">
+    <div class="container stats-grid" id="statsGrid"></div>
+  </section>
+
+  <!-- ================= 五大分类快捷入口 ================= -->
+  <!-- 成员分布已改为悬停「社团成员」数字弹出 -->
+  <section class="section section-alt" id="categories">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">CATEGORIES</span>
+        <h2>五大门派，<em>任你选择</em></h2>
+        <p class="desc">无论你是舞台型选手、技术宅、运动狂人还是公益达人，这里都有你的位置</p>
+      </div>
+      <!-- 分类卡片由 index.js 渲染 -->
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 社团人气榜（榜单形态，区别于社团大全的卡片墙） ================= -->
+  <section class="section" id="hot">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">TOP CHART</span>
+        <h2>社团<em>人气榜</em></h2>
+        <p class="desc">按社团热度与规模真实排序；榜单只报名次，详情请进「社团大全」看卡片</p>
+      </div>
+      <!-- 人气榜由 index.js 渲染：排名 + 热度进度条 -->
+      <div class="rank-list" id="hotRank"></div>
+      <div class="center-more reveal">
+        <a class="btn btn-ghost" href="clubs.html">打开完整社团名片墙 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 社团名片滚动带（无限横滚，悬停暂停，点击直达社团） ================= -->
+  <section class="cover-marquee" aria-label="17 个社团名片滚动展示">
+    <div class="cm-track" id="coverTrack"></div>
+  </section>
+
+  <!-- ================= 接下来去哪玩（取自全年总日程，与活动页"往期回顾"互补） ================= -->
+  <section class="section section-alt" id="next">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">NEXT UP</span>
+        <h2>接下来，<em>去哪玩</em></h2>
+        <p class="desc">自动提取全年日程中最近的 4 场活动，完整安排见「活动风采」总日程表</p>
+      </div>
+      <!-- 日程条由 index.js 渲染 -->
+      <div class="nextup-grid" id="nextUp"></div>
+    </div>
+  </section>
+
+  <!-- ================= 百团亮点（Bento 网格：品牌活动 / 宣传片 / 加入社联） ================= -->
+  <section class="section" id="bento">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">HIGHLIGHTS</span>
+        <h2>百团<em>亮点</em></h2>
+        <p class="desc">三分钟看懂社联的一年——活动、舞台、组织与技术，全在这里</p>
+      </div>
+      <div class="bento-grid">
+        <!-- A：百团大战大卡（2×2） -->
+        <a class="bento-cell bento-a glass-card reveal" target="_blank" rel="noopener" href="join.html">
+          <img src="images/banner/banner1.jpg?v=20261108i" alt="百团大战" loading="lazy">
+          <div class="bt-mask"></div>
+          <div class="bt-body">
+            <span class="bt-tag">品牌活动 01</span>
+            <h3>「百团大战」纳新季</h3>
+            <p>17 个社团同日开摊，一年一度的校园嘉年华。你的大学生活，从选对一个社团开始。</p>
+            <span class="bt-go">马上加入 →</span>
+          </div>
+        </a>
+        <!-- B：迎新晚会 -->
+        <a class="bento-cell bento-b glass-card reveal" target="_blank" rel="noopener" data-delay="1" href="activities.html">
+          <img src="images/activities/act2.jpg?v=20261108i" alt="迎新晚会" loading="lazy">
+          <div class="bt-mask"></div>
+          <div class="bt-body">
+            <span class="bt-tag">品牌活动 02</span>
+            <h3>「星河」迎新晚会</h3>
+            <span class="bt-go">12·18 大礼堂见 →</span>
+          </div>
+        </a>
+        <!-- C：数据格 -->
+        <div class="bento-cell bento-c glass-card reveal" data-delay="2">
+          <b>126</b>
+          <span>场活动 / 年</span>
+          <p>平均每 2.9 天<br>就有一场社团活动</p>
+        </div>
+        <!-- D：加入社联 -->
+        <a class="bento-cell bento-d glass-card reveal" target="_blank" rel="noopener" data-delay="3" href="union.html">
+          <span class="bt-tag">另一条通道</span>
+          <h3>不当社员<br>当操盘手</h3>
+          <span class="bt-go">加入社联六大部门 →</span>
+        </a>
+        <!-- E：宣传片 -->
+        <a class="bento-cell bento-e glass-card reveal" target="_blank" rel="noopener" data-delay="1" href="activities.html">
+          <img src="images/banner/banner2.jpg?v=20261108i" alt="社团宣传片" loading="lazy">
+          <div class="bt-mask"></div>
+          <div class="bt-body">
+            <span class="bt-play">▶</span>
+            <div class="bt-txt">
+              <h3>社团宣传片</h3>
+              <p>三分钟，看懂百团的热爱</p>
+            </div>
+            <span class="bt-go">观看 →</span>
+          </div>
+        </a>
+        <!-- F：文化节 -->
+        <a class="bento-cell bento-f glass-card reveal" target="_blank" rel="noopener" data-delay="2" href="activities.html">
+          <img src="images/activities/act3.jpg?v=20261108i" alt="社团文化节" loading="lazy">
+          <div class="bt-mask"></div>
+          <div class="bt-body">
+            <span class="bt-tag">品牌活动 03</span>
+            <h3>社团文化节</h3>
+            <span class="bt-go">一个月的狂欢 →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 精彩瞬间横滑带（无限横滚，点击进入图库） ================= -->
+  <section class="gallery-marquee" aria-label="精彩瞬间滚动展示">
+    <div class="gm-head container">
+      <div>
+        <span class="kicker">MOMENTS</span>
+        <h2>快门定格的，<em>都是热爱</em></h2>
+      </div>
+      <a class="gm-more" href="gallery.html">进入完整图库 →</a>
+    </div>
+    <div class="gm-track" id="galleryTrack"></div>
+  </section>
+
+  <!-- ================= 巨字滚动带（装饰性标语，双行反向） ================= -->
+  <div class="giant-marquee" aria-hidden="true">
+    <div class="giant-line g1"><span>百团大战 ✦ 等你入列 ✦ 2026 纳新季 ✦ JOIN US ✦ 百团大战 ✦ 等你入列 ✦ 2026 纳新季 ✦ JOIN US ✦&nbsp;</span></div>
+    <div class="giant-line g2"><span>让热爱发光 ✦ MAKE IT SHINE ✦ 青春万岁 ✦ 百团出彩 ✦ 让热爱发光 ✦ MAKE IT SHINE ✦ 青春万岁 ✦ 百团出彩 ✦&nbsp;</span></div>
+  </div>
+
+  <!-- ================= 行动号召横幅 ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <h2>百团大战 · 等你入列</h2>
+        <p>2026 秋季纳新 11 月 10 日 — 11 月 30 日｜加入社团找热爱，加入社联当操盘手</p>
+        <div class="cta-btns">
+          <a class="btn btn-primary" href="join.html">🚀 社团纳新报名</a>
+          <a class="btn btn-ghost" href="union.html">成为社联干事 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 页脚 ================= -->
+  <!-- 页脚：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <footer class="footer" id="siteFooter"></footer>
+
+  <!-- 脚本：全站数据 + 公共脚本 + 首页逻辑 -->
+  <script src="js/data.js?v=20261206i"></script>
+  <script src="js/main.js?v=20261206i"></script>
+  <script src="js/index.js?v=20261206i"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* ============================================================
+   百团大战 · 学生社团联合会 —— 精彩瞬间页样式 (gallery.css)
+   ------------------------------------------------------------
+   包含：分类筛选（复用 clubs.css 风格）/ 瀑布流 / 灯箱
+   ============================================================ */
+
+/* ---------------- 1. 瀑布流（CSS 多列布局） ---------------- */
+.gallery-main { padding-top: 46px; }
+/* 按社团筛选行（第二维度，小号 chip） */
+.club-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: -26px 0 10px;
+}
+.result-count {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+.masonry {
+  column-count: 4;                 /* 4 列瀑布流 */
+  column-gap: 18px;
+}
+.masonry .shot {
+  break-inside: avoid;             /* 卡片不被拆到两列 */
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: zoom-in;
+  display: block;
+}
+.masonry .shot img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+/* 悬浮：图片放大 + 整体提亮 */
+.masonry .shot:hover img { transform: scale(1.06); filter: brightness(1.08); }
+/* 悬浮显示标题遮罩 */
+.masonry .shot figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 26px 14px 12px;
+  font-size: 13.5px;
+  color: #fff;
+  background: linear-gradient(180deg, transparent, rgba(6, 10, 23, 0.85));
+  opacity: 0;
+  transform: translateY(8px);
+  transition: 0.35s;
+}
+.masonry .shot:hover figcaption { opacity: 1; transform: translateY(0); }
+/* 角标分类色点 */
+.masonry .shot i {
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--dot, #00d4ff);
+  box-shadow: 0 0 8px var(--dot, #00d4ff);
+}
+
+/* ---------------- 2. 灯箱 ---------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 4vh 4vw;
+  background: rgba(3, 5, 12, 0.92);
+  backdrop-filter: blur(14px);
+  animation: lbIn 0.28s ease;
+}
+@keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+.lb-figure { max-width: 86vw; max-height: 86vh; text-align: center; }
+.lb-figure img {
+  max-width: 86vw;
+  max-height: 78vh;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  animation: lbZoom 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes lbZoom {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.lb-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  color: #cdd6f4;
+  font-size: 14.5px;
+  letter-spacing: 1px;
+}
+.lb-count { color: var(--muted); }
+
+/* 灯箱关闭与翻页按钮 */
+.lb-close {
+  position: absolute;
+  top: 22px; right: 26px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.lb-close:hover { background: var(--grad-hot); border-color: transparent; }
+.lb-btn {
+  width: 52px; height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.lb-btn:hover { background: rgba(124, 92, 255, 0.55); border-color: transparent; }
+
+/* ---------------- 3. 响应式 ---------------- */
+@media (max-width: 1100px) { .masonry { column-count: 3; } }
+@media (max-width: 800px)  { .masonry { column-count: 2; } .lb-btn { display: none; } }
+@media (max-width: 520px)  { .masonry { column-count: 2; column-gap: 10px; } .masonry .shot { margin-bottom: 10px; } }

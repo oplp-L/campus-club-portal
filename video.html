@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>百团大战 · 宣传片</title>
+  <!-- 该页面通过 iframe 嵌入活动风采页（iframe 浮动框架） -->
+  <link rel="stylesheet" href="css/video.css?v=20261206i">
+</head>
+<body>
+
+  <div class="v-player">
+    <!-- 真实视频：本地 MP4 文件，断网也能播放 -->
+    <video id="promoVideo" controls preload="metadata" playsinline
+           poster="images/banner/banner2.jpg?v=20261108i">
+      <source src="video/promo.mp4" type="video/mp4">
+      您的浏览器不支持 HTML5 视频播放，请更换或升级浏览器。
+    </video>
+
+    <!-- 首次播放前的自定义播放按钮（点击后隐藏，交还给原生控制条） -->
+    <button class="v-play" id="vPlay" aria-label="播放宣传片">▶</button>
+
+    <!-- 顶部滚动字幕（文字滚动效果） -->
+    <div class="v-ticker">
+      <span>🔥 百团大战，等你入列 —— 17 个社团，689 名成员，一场热爱的大会师 🔥 舞台、赛场、星空与远方，总有一个位置属于你 🔥</span>
+    </div>
+
+    <!-- 片名信息（不挡控制条，放左上角） -->
+    <div class="v-caption">
+      <h2>百团大战 · 2026 纳新季宣传片</h2>
+      <p><span id="vDuration">时长加载中…</span> ｜ 出品：学生社团联合会媒体中心</p>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById("promoVideo");
+    const playBtn = document.getElementById("vPlay");
+    const durText = document.getElementById("vDuration");
+
+    /* 点击自定义按钮播放；播放后隐藏按钮，避免挡住画面 */
+    playBtn.addEventListener("click", () => {
+      video.play();
+    });
+    video.addEventListener("play", () => playBtn.classList.add("hide"));
+    video.addEventListener("ended", () => playBtn.classList.remove("hide"));
+
+    /* 读取真实时长，替换“加载中” */
+    video.addEventListener("loadedmetadata", () => {
+      const total = Math.round(video.duration);
+      const m = String(Math.floor(total / 60)).padStart(2, "0");
+      const s = String(total % 60).padStart(2, "0");
+      durText.textContent = "时长 " + m + ":" + s;
+    });
+
+    /* 被 iframe 嵌入时隐藏多余留白（本页只保留播放器） */
+    if (window.self !== window.top) {
+      document.documentElement.classList.add("in-frame");
+    }
+  </script>
+
+</body>
+</html>

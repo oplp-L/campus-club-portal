@@ -1,0 +1,174 @@
+/* ============================================================
+   百团大战 · 学生社团联合会 —— 活动风采页样式 (activities.css)
+   ------------------------------------------------------------
+   包含：正在进行横幅 / 垂直交错时间线 / iframe 视频区
+   ============================================================ */
+
+/* ---------------- 1. 「正在进行」横幅 ---------------- */
+.ongoing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 22px 30px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(61, 240, 192, 0.35);
+  background: linear-gradient(90deg, rgba(61, 240, 192, 0.12), rgba(0, 212, 255, 0.08));
+  box-shadow: 0 0 30px rgba(61, 240, 192, 0.12);
+}
+.ongoing-text { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ongoing-text b {
+  font-size: 17px;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--grad-hot);
+  color: #fff;
+}
+.ongoing-text p { color: #cdd6f4; font-size: 14.5px; }
+/* 呼吸红点：直播进行中的感觉 */
+.live-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #ff5c5c;
+  animation: livePulse 1.4s infinite;
+}
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 92, 92, 0.6); }
+  50%      { box-shadow: 0 0 0 8px rgba(255, 92, 92, 0); }
+}
+
+/* ---------------- 2. 垂直交错时间线 ---------------- */
+.timeline {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+/* 中央竖线 */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, rgba(124, 92, 255, 0.6) 8%, rgba(0, 212, 255, 0.6) 92%, transparent);
+}
+.tl-item {
+  position: relative;
+  width: 50%;
+  padding: 10px 44px 30px 0;          /* 右半侧内容，左对齐时间线 */
+}
+.tl-item:nth-child(even) {
+  margin-left: 50%;                    /* 偶数项换到左线右侧 */
+  padding: 10px 0 30px 44px;
+}
+/* 时间线节点圆点 */
+.tl-item::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  right: -7px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid #00d4ff;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.8);
+  z-index: 2;
+}
+.tl-item:nth-child(even)::after { right: auto; left: -7px; }
+
+/* 日期徽章 */
+.tl-date {
+  display: inline-block;
+  padding: 4px 14px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.85), rgba(0, 212, 255, 0.85));
+}
+/* 复用全局 .act-card 卡片：横向图片+信息 */
+.tl-item .act-card .info h3 { font-size: 16.5px; }
+
+/* ---------------- 2.5 全年总日程表：布局与悬停预览 ---------------- */
+.schedule-layout { position: relative; }
+.schedule-table-wrap { max-width: 100%; }
+/* 悬停行高亮（覆盖通用行样式） */
+.data-table .sch-row { cursor: pointer; transition: background 0.2s; }
+.data-table .sch-row.hovering { background: rgba(124, 92, 255, 0.18) !important; }
+.data-table .sch-row small { color: var(--muted); }
+/* 主办社团彩色小标签 */
+.club-mini { font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+/* 悬停预览面板：固定定位，跟随鼠标 */
+.row-preview {
+  position: fixed;
+  z-index: 150;
+  width: 300px;
+  padding: 10px;
+  pointer-events: none;            /* 不挡住鼠标，避免闪烁 */
+  box-shadow: var(--shadow-card), 0 0 30px rgba(124, 92, 255, 0.25);
+}
+.row-preview img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.row-preview .preview-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px 2px;
+}
+.row-preview .preview-meta b {
+  font-size: 12.5px;
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.row-preview .preview-meta span {
+  font-size: 12px;
+  color: var(--c-tech);
+  white-space: nowrap;
+}
+
+/* ---------------- 3. iframe 视频区 ---------------- */
+.video-section { padding-top: 20px; }
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 980px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card), 0 0 40px rgba(124, 92, 255, 0.15);
+  background: #0b1226;
+}
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+/* ---------------- 4. 响应式：小屏时间线靠左单列 ---------------- */
+@media (max-width: 860px) {
+  .timeline::before { left: 12px; }
+  .tl-item,
+  .tl-item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 10px 0 26px 40px;
+  }
+  .tl-item::after,
+  .tl-item:nth-child(even)::after { left: 5px; right: auto; }
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社联专区 - 百团大战 · 学生社团联合会</title>
+  <meta name="description" content="学生社团联合会简介与干事招新：六大部门职责、招新时间表与在线报名表。">
+  <!-- 外部样式表：全局 + 表单通用（复用 join.css） + 本页专属 -->
+  <link rel="stylesheet" href="css/style.css?v=20261206i">
+  <link rel="stylesheet" href="css/join.css?v=20261206i">
+  <link rel="stylesheet" href="css/union.css?v=20261206i">
+</head>
+<body>
+
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <!-- ================= 导航栏 ================= -->
+  <!-- 导航栏：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- ================= 页面横幅 ================= -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs">当前位置：<a href="index.html">首页</a> / 社联专区</p>
+      <h1>不当社员当<em>「运营者」</em>？欢迎加入社联</h1>
+      <p class="page-desc">社团纳新与社联招新是两条通道：加入社团是找热爱，加入社联是成为服务 17 个社团的幕后操盘手</p>
+    </div>
+  </section>
+
+  <!-- ================= 社联是什么 ================= -->
+  <section class="section">
+    <div class="container intro-grid">
+      <div class="intro-text reveal">
+        <span class="kicker">WHAT IS UNION</span>
+        <h2>社联是什么？<br><em>社团背后的服务者</em></h2>
+        <p>
+          学生社团联合会（简称社联）是在校党委领导、校团委指导下的学生组织，
+          与学生会平级、分工不同：学生会服务「同学」，社联服务「社团」。
+        </p>
+        <p>
+          全校 17 个校级社团的注册审核、活动审批、经费监督、星级评定，
+          以及「百团大战」纳新季、社团文化节、迎新晚会三大品牌活动，都由社联六大部门协作完成。
+        </p>
+        <!-- 无序列表：社联与社团的区别 -->
+        <ul class="duty-list">
+          <li><i>①</i> <b>身份不同</b>——社员参加活动，社联干事组织、审批、服务活动</li>
+          <li><i>②</i> <b>视角不同</b>——在社团玩「一场比赛」，在社联管「一个赛季」</li>
+          <li><i>③</i> <b>锻炼不同</b>——策划、公文、财务、谈判、新媒体，职场技能提前练</li>
+          <li><i>④</i> <b>通道相同</b>——社联干事同样可以加入任意一个社团，两边不冲突</li>
+        </ul>
+      </div>
+      <div class="intro-cards">
+        <div class="icard glass-card reveal" style="--ic:#7c5cff"><b>6 个</b><span>职能部门</span></div>
+        <div class="icard glass-card reveal" data-delay="1" style="--ic:#00d4ff"><b>17 个</b><span>服务社团</span></div>
+        <div class="icard glass-card reveal" data-delay="2" style="--ic:#ffb84d"><b>126 场</b><span>年度活动</span></div>
+        <div class="icard glass-card reveal" data-delay="3" style="--ic:#3df0c0"><b>86 人</b><span>本届干事</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 六大部门 ================= -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">DEPARTMENTS</span>
+        <h2>六大部门，<em>总有一格属于你</em></h2>
+        <p class="desc">每个部门本季招新 8 - 15 人，点击卡片可直达报名表并自动选中意向部门</p>
+      </div>
+      <!-- 部门卡片由 union.js 渲染 -->
+      <div class="dept-grid" id="deptGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 招新流程（有序列表） ================= -->
+  <section class="section join-steps">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">HOW TO JOIN</span>
+        <h2>四步成为<em>社联干事</em></h2>
+      </div>
+      <!-- 竖式步骤条（区别于社团报名页的四列大卡） -->
+      <ol class="vsteps reveal">
+        <li>
+          <div class="vs-body">
+            <b>填写干事报名表</b>
+            <span>本页底部提交，或到活动中心 203 现场领取纸质表</span>
+          </div>
+        </li>
+        <li>
+          <div class="vs-body">
+            <b>参加部门宣讲会</b>
+            <span>11 月 20 日晚六部门负责人集体亮相，现场答疑与初识</span>
+          </div>
+        </li>
+        <li>
+          <div class="vs-body">
+            <b>参加部门面试</b>
+            <span>按意向部门分场面试，考的是热情与责任心，不看简历厚度</span>
+          </div>
+        </li>
+        <li>
+          <div class="vs-body">
+            <b>录取上岗试用</b>
+            <span>公示后即成为实习干事，12 月迎新晚会全员实战上岗</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 招新时间安排表（跨行跨列合并） ================= -->
+  <section class="section schedule">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">SCHEDULE</span>
+        <h2>社联招新<em>时间安排</em></h2>
+        <p class="desc">日期列跨行合并、场地列跨行合并、表尾跨列合并（rowspan / colspan 综合运用）</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="data-table">
+          <caption class="table-caption">表 3 ｜ 2026 社联干事招新时间安排表</caption>
+          <thead>
+            <tr>
+              <th scope="col">日期</th>
+              <th scope="col">时间</th>
+              <th scope="col">场地</th>
+              <th scope="col">环节</th>
+              <th scope="col">参与部门</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 11月20日：宣讲会，环节列跨 2 行 -->
+            <tr>
+              <td class="td-strong" rowspan="2">11 月 20 日<br><small>星期五</small></td>
+              <td>19:00 - 20:00</td>
+              <td rowspan="2">大学生活动中心 203</td>
+              <td rowspan="2">宣讲会</td>
+              <td>六大部门集体亮相 · 现场答疑</td>
+            </tr>
+            <tr>
+              <td>20:00 - 21:00</td>
+              <td>分部门摊位自由交流 · 现场报名</td>
+            </tr>
+            <!-- 11月25日：两场面试 -->
+            <tr>
+              <td class="td-strong" rowspan="2">11 月 25 日<br><small>星期二</small></td>
+              <td>14:00 - 17:00</td>
+              <td>活动中心 203</td>
+              <td>面试</td>
+              <td>办公室、监察部</td>
+            </tr>
+            <tr>
+              <td>19:00 - 21:00</td>
+              <td>活动中心 205</td>
+              <td>面试</td>
+              <td>宣传部、新媒体中心</td>
+            </tr>
+            <!-- 11月26日：两场面试 -->
+            <tr>
+              <td class="td-strong" rowspan="2">11 月 26 日<br><small>星期三</small></td>
+              <td>14:00 - 17:00</td>
+              <td>活动中心 203</td>
+              <td>面试</td>
+              <td>活动策划部</td>
+            </tr>
+            <tr>
+              <td>19:00 - 21:00</td>
+              <td>外联部洽谈室</td>
+              <td>面试</td>
+              <td>外联部（含模拟赞助谈判环节）</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="5">※ 录用名单 11 月 28 日 18:00 在本页与社联公众号同步公示；实习干事 12 月 18 日迎新晚会全员实战上岗。</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 干事报名表单（与社团报名表独立） ================= -->
+  <section class="section form-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">SIGN UP</span>
+        <h2>社联干事<em>报名表</em></h2>
+        <p class="desc">想加入社团的同学请走 <a href="join.html" class="u-link">社团报名通道</a>，两表数据互不相通；本表单为纯前端演示，数据不会上传或存储</p>
+      </div>
+
+      <form class="join-form glass-card reveal" id="unionForm" novalidate>
+        <!-- ---------- 基本信息 ---------- -->
+        <fieldset>
+          <legend>👤 基本信息</legend>
+          <div class="form-grid">
+            <div class="form-item">
+              <label for="u-stuId"><em class="req">*</em> 学号</label>
+              <input type="text" id="u-stuId" name="stuId" placeholder="8 - 12 位学号" maxlength="12">
+              <p class="err" id="err-u-stuId"></p>
+            </div>
+            <div class="form-item">
+              <label for="u-realName"><em class="req">*</em> 姓名</label>
+              <input type="text" id="u-realName" name="realName" placeholder="真实姓名" maxlength="20">
+              <p class="err" id="err-u-realName"></p>
+            </div>
+            <div class="form-item">
+              <label><em class="req">*</em> 性别</label>
+              <div class="radio-group">
+                <label class="choice"><input type="radio" name="u-gender" value="男"> ♂ 男</label>
+                <label class="choice"><input type="radio" name="u-gender" value="女"> ♀ 女</label>
+                <label class="choice"><input type="radio" name="u-gender" value="保密"> 🔒 保密</label>
+              </div>
+              <p class="err" id="err-u-gender"></p>
+            </div>
+            <div class="form-item">
+              <label for="u-phone"><em class="req">*</em> 手机号码</label>
+              <input type="text" id="u-phone" name="phone" placeholder="11 位手机号，面试通知发送至此" maxlength="11">
+              <p class="err" id="err-u-phone"></p>
+            </div>
+            <div class="form-item">
+              <label for="u-college"><em class="req">*</em> 所在学院</label>
+              <select id="u-college" name="college">
+                <option value="">— 请选择学院 —</option>
+                <option>计算机与人工智能学院</option>
+                <option>经济管理学院</option>
+                <option>外国语学院</option>
+                <option>艺术设计学院</option>
+                <option>机械与电气工程学院</option>
+                <option>土木水利学院</option>
+              </select>
+              <p class="err" id="err-u-college"></p>
+            </div>
+            <div class="form-item">
+              <label for="u-grade"><em class="req">*</em> 年级</label>
+              <select id="u-grade" name="grade">
+                <option value="">— 请选择年级 —</option>
+                <option>2026 级（新生）</option>
+                <option>2025 级</option>
+                <option>2024 级</option>
+              </select>
+              <p class="err" id="err-u-grade"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ---------- 意向部门 ---------- -->
+        <fieldset>
+          <legend>🎯 意向部门</legend>
+          <div class="form-grid">
+            <div class="form-item">
+              <label for="u-dept1"><em class="req">*</em> 第一意向部门</label>
+              <select id="u-dept1" name="dept1">
+                <option value="">— 请选择部门 —</option>
+              </select>
+              <p class="err" id="err-u-dept1"></p>
+            </div>
+            <div class="form-item">
+              <label for="u-dept2">第二意向部门（选填）</label>
+              <select id="u-dept2" name="dept2">
+                <option value="">— 不填写 —</option>
+              </select>
+              <p class="err" id="err-u-dept2"></p>
+            </div>
+            <div class="form-item">
+              <label><em class="req">*</em> 是否服从部门调剂</label>
+              <div class="radio-group">
+                <label class="choice"><input type="radio" name="u-adjust" value="服从调剂"> ✅ 服从调剂</label>
+                <label class="choice"><input type="radio" name="u-adjust" value="不服从"> ❌ 不服从</label>
+              </div>
+              <p class="err" id="err-u-adjust"></p>
+            </div>
+            <div class="form-item">
+              <label for="u-hours"><em class="req">*</em> 每周可投入时间</label>
+              <select id="u-hours" name="hours">
+                <option value="">— 请选择 —</option>
+                <option>3 小时以内</option>
+                <option>3 - 5 小时</option>
+                <option>5 - 10 小时</option>
+                <option>10 小时以上</option>
+              </select>
+              <p class="err" id="err-u-hours"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ---------- 特长与介绍 ---------- -->
+        <fieldset>
+          <legend>✨ 特长与自我介绍</legend>
+
+          <div class="form-item">
+            <label>你的特长方向（可多选）</label>
+            <div class="check-group">
+              <label class="choice"><input type="checkbox" name="u-skill" value="文案写作"> ✍️ 文案写作</label>
+              <label class="choice"><input type="checkbox" name="u-skill" value="海报设计"> 🎨 海报设计</label>
+              <label class="choice"><input type="checkbox" name="u-skill" value="摄影摄像"> 📷 摄影摄像</label>
+              <label class="choice"><input type="checkbox" name="u-skill" value="视频剪辑"> 🎬 视频剪辑</label>
+              <label class="choice"><input type="checkbox" name="u-skill" value="活动策划"> 📋 活动策划</label>
+              <label class="choice"><input type="checkbox" name="u-skill" value="沟通谈判"> 🤝 沟通谈判</label>
+              <label class="choice"><input type="checkbox" name="u-skill" value="数据处理"> 📊 数据处理</label>
+            </div>
+            <p class="err" id="err-u-skill"></p>
+          </div>
+
+          <div class="form-item">
+            <label for="u-resume">📎 上传简历 / 作品集（选填，pdf/jpg/png，≤ 5MB）</label>
+            <div class="file-row">
+              <label class="file-btn" for="u-resume">📂 选择文件</label>
+              <input type="file" id="u-resume" name="resume" accept="image/png, image/jpeg, application/pdf" hidden>
+              <span class="file-name" id="uFileName">未选择任何文件</span>
+            </div>
+            <p class="err" id="err-u-resume"></p>
+          </div>
+
+          <div class="form-item">
+            <label for="u-intro"><em class="req">*</em> 自我介绍</label>
+            <textarea id="u-intro" name="intro" rows="5" maxlength="300"
+                      placeholder="为什么想加入社联？擅长什么？为意向部门带来什么……（10 - 300 字）"></textarea>
+            <div class="intro-foot">
+              <p class="err" id="err-u-intro"></p>
+              <span class="word-count"><b id="uWordCount">0</b> / 300</span>
+            </div>
+          </div>
+
+          <div class="form-item agree-row">
+            <label class="choice agree">
+              <input type="checkbox" id="u-agree" name="agree">
+              我已了解社联干事的职责与考核方式，服从部门调剂安排
+            </label>
+            <p class="err" id="err-u-agree"></p>
+          </div>
+        </fieldset>
+
+        <!-- ---------- 操作按钮 ---------- -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">🚀 提交干事报名</button>
+          <button type="reset" class="btn btn-ghost" id="uResetBtn">↺ 重置表单</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= 提交成功弹窗 ================= -->
+  <div class="modal-mask" id="uOkModal" hidden>
+    <div class="modal ok-modal glass-card">
+      <div class="ok-icon">🎊</div>
+      <h2>干事报名提交成功！</h2>
+      <p id="uOkInfo"></p>
+      <div class="ok-no" id="uOkNo"></div>
+      <p class="ok-tip">关闭弹窗后表单将自动清零；11 月 20 日宣讲会见！部门负责人将通过短信与你确认面试场次。</p>
+      <div class="m-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="activities.html">看看社联办过的活动</a>
+        <button class="btn btn-ghost" id="uOkClose">好的</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 页脚 ================= -->
+  <!-- 页脚：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <footer class="footer" id="siteFooter"></footer>
+
+  <script src="js/data.js?v=20261206i"></script>
+  <script src="js/main.js?v=20261206i"></script>
+  <script src="js/union.js?v=20261206i"></script>
+</body>
+</html>

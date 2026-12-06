@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活动风采 - 百团大战 · 学生社团联合会</title>
+  <meta name="description" content="社团活动风采：纳新、晚会、竞赛、公益……一年 126 场活动的精彩回顾与时间线。">
+  <!-- 外部样式表：全局 + 本页 -->
+  <link rel="stylesheet" href="css/style.css?v=20261206i">
+  <link rel="stylesheet" href="css/activities.css?v=20261206i">
+</head>
+<body>
+
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <!-- ================= 导航栏 ================= -->
+  <!-- 导航栏：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- ================= 页面横幅 ================= -->
+  <section class="page-hero page-hero--teal">
+    <div class="container">
+      <p class="crumbs">当前位置：<a href="index.html">首页</a> / 活动风采</p>
+      <h1>一年 126 场活动，<em>场场都算数</em></h1>
+      <p class="page-desc">沿时间线回顾属于我们的高光时刻，从百团大战到年度表彰</p>
+    </div>
+  </section>
+
+  <!-- ================= 正在进行横幅 ================= -->
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <div class="ongoing reveal">
+        <div class="ongoing-text">
+          <span class="live-dot"></span>
+          <b>正在进行</b>
+          <p>2026 秋季「百团大战」纳新 · 11 月 10 日 — 11 月 30 日 · 中心广场 &amp; 线上通道</p>
+        </div>
+        <a class="btn btn-primary" href="join.html">马上报名</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 全年活动总日程表（悬停行显示活动图片轮播） ================= -->
+  <section class="section" id="schedule">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">SCHEDULE</span>
+        <h2>全年活动<em>总日程</em></h2>
+        <p class="desc">鼠标悬停任意行，右侧将轮播展示该活动的现场图片（1 ~ 3 张自动切换）</p>
+      </div>
+      <div class="schedule-layout reveal">
+        <div class="table-wrap schedule-table-wrap">
+          <table class="data-table" id="scheduleTable">
+            <caption class="table-caption">表 2 ｜ 2026 秋季学期活动总日程（11 月 — 12 月）</caption>
+            <thead>
+              <tr>
+                <th scope="col">日期</th>
+                <th scope="col">时间</th>
+                <th scope="col">地点</th>
+                <th scope="col">活动内容</th>
+                <th scope="col">主办</th>
+              </tr>
+            </thead>
+            <!-- 行由 activities.js 读取 SITE.schedule 渲染 -->
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+        <!-- 悬停预览面板：跟随鼠标，图片自动轮播 -->
+        <div class="row-preview glass-card" id="rowPreview" hidden>
+          <img id="previewImg" alt="活动预览图">
+          <div class="preview-meta">
+            <b id="previewTitle"></b>
+            <span id="previewPage"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 各社团专属时间表 ================= -->
+  <section class="section club-schedule">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">BY CLUB</span>
+        <h2>各社团<em>专属时间表</em></h2>
+        <p class="desc">选择社团，查看 TA 们本学期的全部活动安排</p>
+      </div>
+      <!-- 社团筛选 chips：由 activities.js 渲染 -->
+      <div class="filter-bar" id="clubChips"></div>
+      <div class="table-wrap reveal">
+        <table class="data-table">
+          <caption class="table-caption" id="clubTableCaption">全部社团的活动安排</caption>
+          <thead>
+            <tr>
+              <th scope="col">日期</th>
+              <th scope="col">星期</th>
+              <th scope="col">时间</th>
+              <th scope="col">地点</th>
+              <th scope="col">活动内容</th>
+            </tr>
+          </thead>
+          <tbody id="clubScheduleBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 活动时间线（往期高光） ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">TIMELINE</span>
+        <h2>往期<em>高光时刻</em></h2>
+        <p class="desc">20 场代表性活动，见证社团的一整年（数据由 data.js 驱动渲染）</p>
+      </div>
+      <!-- 时间线由 activities.js 读取 SITE.activities 渲染 -->
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ================= 宣传影像（iframe 浮动框架） ================= -->
+  <section class="section video-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">VIDEO</span>
+        <h2>社团<em>宣传影像</em></h2>
+        <p class="desc">本区域使用 iframe 浮动框架嵌入 video.html 宣传片页面（本地视频，断网也能播放）</p>
+      </div>
+      <div class="video-frame reveal">
+        <!-- iframe：浮动框架嵌入宣传片页 -->
+        <iframe src="video.html?v=20261206i" title="百团大战宣传片"
+                width="100%" height="100%"
+                allowfullscreen></iframe>
+      </div>
+      <p class="video-note reveal">▶ 宣传片由社联媒体中心出品 · 视频为本地 MP4 文件，无需联网也能播放</p>
+    </div>
+  </section>
+
+  <!-- ================= 页脚 ================= -->
+  <!-- 页脚：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <footer class="footer" id="siteFooter"></footer>
+
+  <script src="js/data.js?v=20261206i"></script>
+  <script src="js/main.js?v=20261206i"></script>
+  <script src="js/activities.js?v=20261206i"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+/* ============================================================
+   百团大战 · 学生社团联合会 —— 社联专区样式 (union.css)
+   ------------------------------------------------------------
+   复用 style.css 设计系统与 join.css 表单样式，
+   本文件只包含：部门介绍双栏 / 六大部门卡片 / 页面专属细节
+   ============================================================ */
+
+/* ---------------- 1. 社联介绍双栏（与 about 页同款布局） ---------------- */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.intro-text h2 {
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: 900;
+  line-height: 1.35;
+  margin: 14px 0 20px;
+}
+.intro-text h2 em {
+  font-style: normal;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intro-text p { color: #c6cdea; font-size: 15px; margin-bottom: 14px; text-align: justify; }
+
+/* 社联 vs 社团 区别列表 */
+.duty-list { margin-top: 18px; }
+.duty-list li {
+  list-style: none;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #d7defa;
+  border-bottom: 1px dashed var(--line);
+}
+.duty-list li i {
+  font-style: normal;
+  color: var(--c-tech);
+  margin-right: 10px;
+  font-weight: 900;
+}
+.duty-list li b { color: var(--text); }
+
+/* 右侧数据卡 2×2 */
+.intro-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.icard {
+  padding: 30px 16px;
+  text-align: center;
+  border-top: 3px solid var(--ic, #00d4ff);
+}
+.icard b { display: block; font-size: 28px; font-weight: 900; color: var(--ic, #00d4ff); }
+.icard span { font-size: 13px; color: var(--muted); letter-spacing: 3px; }
+
+/* ---------------- 2. 六大部门卡片 ---------------- */
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.dept-card {
+  display: block;
+  padding: 22px 22px 18px;
+  border-top: 3px solid var(--dc, #7c5cff);
+}
+.dept-card:hover { transform: translateY(-8px); }
+.dept-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.dept-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  background: color-mix(in srgb, var(--dc, #7c5cff) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dc, #7c5cff) 45%, transparent);
+}
+.dept-head h3 { font-size: 18px; letter-spacing: 1px; }
+.dept-head .quota {
+  margin-left: auto;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  color: var(--dc, #7c5cff);
+  border: 1px solid color-mix(in srgb, var(--dc, #7c5cff) 55%, transparent);
+  background: color-mix(in srgb, var(--dc, #7c5cff) 12%, transparent);
+}
+.dept-duty { font-size: 13.5px; color: var(--muted); line-height: 1.8; text-align: justify; min-height: 72px; }
+.dept-fit { font-size: 12.5px; color: #9aa6cc; margin: 10px 0 12px; }
+.dept-fit b { color: #d7defa; font-weight: 600; }
+.dept-go {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dc, #7c5cff);
+  transition: letter-spacing 0.3s;
+}
+.dept-card:hover .dept-go { letter-spacing: 2px; }
+
+/* 报名表提示链接 */
+.u-link { color: var(--c-tech); font-weight: 700; }
+.u-link:hover { text-decoration: underline; }
+
+/* ---------------- 3. 竖式步骤条（区别于社团报名页的四列大卡） ---------------- */
+.vsteps {
+  counter-reset: vstep;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.vsteps li {
+  position: relative;
+  list-style: none;
+  counter-increment: vstep;
+  padding: 0 0 26px 58px;
+  margin-left: 19px;
+  border-left: 2px solid rgba(61, 240, 192, 0.35);   /* 左侧步骤线 */
+}
+.vsteps li:last-child { border-left-color: transparent; padding-bottom: 4px; }
+/* 步骤圆徽：自动编号 */
+.vsteps li::before {
+  content: counter(vstep);
+  position: absolute;
+  left: -17px; top: -2px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  font-size: 13px;
+  color: #04222b;
+  background: linear-gradient(135deg, #3df0c0, #00d4ff);
+  box-shadow: 0 0 12px rgba(61, 240, 192, 0.45);
+}
+.vsteps li b { display: block; font-size: 16.5px; margin-bottom: 4px; }
+.vsteps li span { font-size: 13.5px; color: var(--muted); }
+
+/* 招新时间表表头：青绿配色（与社团报名页的紫蓝表头区分） */
+.schedule .data-table thead th {
+  background: linear-gradient(90deg, rgba(61, 240, 192, 0.5), rgba(0, 212, 255, 0.32));
+}
+
+/* ---------------- 3. 响应式 ---------------- */
+@media (max-width: 960px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 36px; }
+  .dept-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .dept-grid { grid-template-columns: 1fr; }
+  .dept-duty { min-height: 0; }
+}

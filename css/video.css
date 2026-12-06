@@ -1,0 +1,124 @@
+/* ============================================================
+   百团大战 —— 宣传片页 (video.css)
+   该页面被 activities.html 以 iframe 形式嵌入展示
+   说明：真实 MP4 视频 + 自定义播放按钮 + 顶部滚动字幕
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #060a17;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #eef2ff;
+  overflow: hidden;              /* 播放器占满，不出现滚动条 */
+}
+
+/* ---------------- 播放器容器 ---------------- */
+.v-player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;        /* 字幕条 + 视频 上下分栏，互不遮挡 */
+  background: #000;
+  overflow: hidden;
+}
+
+.v-player video {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;                 /* 允许在 flex 中收缩 */
+  width: 100%;
+  object-fit: contain;           /* 完整显示画面，多余部分留黑边 */
+  background: #000;
+}
+
+/* ---------------- 自定义播放按钮（呼吸光圈） ---------------- */
+.v-play {
+  position: absolute;
+  top: calc(50% + 14px);         /* 字幕条占 28px，向下补一半，视觉居中于视频 */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 78px; height: 78px;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  background: rgba(124, 92, 255, 0.9);
+  box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.6);
+  animation: pulse 2s infinite;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.v-play:hover { transform: translate(-50%, -50%) scale(1.08); }
+.v-play.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.55); }
+  70%  { box-shadow: 0 0 0 28px rgba(124, 92, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0); }
+}
+
+/* ---------------- 顶部滚动字幕 ---------------- */
+.v-ticker {
+  position: relative;
+  order: -1;                     /* DOM 中在视频之后，用 order 提到最顶部 */
+  flex: 0 0 28px;                /* 固定 28px 高，不占视频区域 */
+  z-index: 3;
+  height: 28px;
+  line-height: 28px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #cdd6f4;
+  background: rgba(6, 10, 23, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;          /* 不挡视频点击 */
+}
+.v-ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: vt 18s linear infinite;
+}
+@keyframes vt {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ---------------- 片名信息（右上角，避开左上角水印与控制条） ---------------- */
+.v-caption {
+  position: absolute;
+  top: 42px; right: 20px;
+  z-index: 3;
+  max-width: 62%;
+  text-align: right;
+  pointer-events: none;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.v-caption h2 {
+  font-size: clamp(15px, 2.4vw, 22px);
+  letter-spacing: 1px;
+}
+.v-caption p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #b9c3e0;
+}
+
+/* 直接打开本页时给播放器留一点上下留白，嵌入 iframe 时铺满 */
+html:not(.in-frame) body { padding: 0; }
+
+/* ---------------- 小屏适配 ---------------- */
+@media (max-width: 560px) {
+  .v-play { width: 62px; height: 62px; font-size: 22px; }
+  .v-caption { right: 14px; top: 38px; max-width: 70%; }
+  .v-caption p { font-size: 11px; }
+}

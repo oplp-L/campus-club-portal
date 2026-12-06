@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于社联 - 百团大战 · 学生社团联合会</title>
+  <meta name="description" content="学生社团联合会简介：组织架构、部门职责、荣誉墙与发展历程时间线。">
+  <!-- 外部样式表：全局 + 本页 -->
+  <link rel="stylesheet" href="css/style.css?v=20261206i">
+  <link rel="stylesheet" href="css/about.css?v=20261206i">
+</head>
+<body>
+
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <!-- ================= 导航栏 ================= -->
+  <!-- 导航栏：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- ================= 页面横幅 ================= -->
+  <section class="page-hero page-hero--pink">
+    <div class="container">
+      <p class="crumbs">当前位置：<a href="index.html">首页</a> / 关于社联</p>
+      <h1>我们是谁？<em>热爱背后的服务者</em></h1>
+      <p class="page-desc">学生社团联合会（社联）——服务与管理全校学生社团的官方学生组织</p>
+    </div>
+  </section>
+
+  <!-- ================= 我们的信条（使命/愿景/口号，与社联专区的双栏介绍形成差异） ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">MISSION</span>
+        <h2>我们的<em>信条</em></h2>
+        <p class="desc">学生社团联合会成立于 2007 年，与学生会平级分工：学生会服务同学，社联服务社团</p>
+      </div>
+      <!-- 使命愿景口号三卡 -->
+      <div class="mission-grid">
+        <div class="mission-card glass-card reveal" style="--mc:#ff5c8a">
+          <span class="m-k">使 命</span>
+          <h3>让每一份热爱都有处安放</h3>
+          <p>为全校 17 个校级社团提供注册、审批、经费与场地的一站式服务，守护 689 名社员的课外时光。</p>
+        </div>
+        <div class="mission-card glass-card reveal" data-delay="2" style="--mc:#00d4ff">
+          <span class="m-k">愿 景</span>
+          <h3>做校园里最专业的学生组织</h3>
+          <p>用制度与数据管理社团，用创意与执行点亮校园——让百团大战成为每年最值得期待的记忆。</p>
+        </div>
+        <div class="mission-card glass-card reveal" data-delay="3" style="--mc:#3df0c0">
+          <span class="m-k">口 号</span>
+          <h3>百团大战，团团出彩</h3>
+          <p>服务不缺位、管理不越位、支持总在位——这是社联干事们的共同信条。</p>
+        </div>
+      </div>
+      <!-- 核心职责：双列紧凑列表（与社联专区的"区别列表"内容互补不重复） -->
+      <ul class="duty-cols reveal">
+        <li><i>✔</i> 社团注册、年审与星级评定</li>
+        <li><i>✔</i> 活动审批、场地协调与安全保障</li>
+        <li><i>✔</i> 「百团大战」纳新季整体运营</li>
+        <li><i>✔</i> 社团骨干培训与年度评优表彰</li>
+        <li><i>✔</i> 对接校级资源与企业赞助</li>
+        <li><i>✔</i> 社团活动数据统计与公示</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 组织架构（列表嵌套） ================= -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">STRUCTURE</span>
+        <h2>组织<em>架构</em></h2>
+        <p class="desc">主席团统筹，六部门分工协作（采用无序列表嵌套实现）</p>
+      </div>
+      <!-- 无序列表嵌套：组织树 -->
+      <ul class="org-tree reveal">
+        <li class="org-root">主席团 <small>统筹全局 · 分管部门</small>
+          <ul>
+            <li>办公室 <small>档案管理 · 会议纪要 · 值班安排</small></li>
+            <li>活动策划部 <small>百团大战 · 文化节 · 迎新晚会</small></li>
+            <li>宣传部 <small>公众号运营 · 海报设计 · 视频剪辑</small></li>
+            <li>外联部 <small>企业赞助 · 校际交流 · 资源对接</small></li>
+            <li>监察部 <small>活动审批 · 财务监督 · 星级评定</small></li>
+            <li>新媒体中心 <small>直播技术 · 网站运维 · 数据统计</small></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 社联人员（隐私脱敏展示） ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">TEAM</span>
+        <h2>社联<em>人员架构</em></h2>
+        <p class="desc">主席团 + 六部门负责人一览（姓名已脱敏，完整名单见监察部存档）</p>
+      </div>
+      <!-- 人员卡片由 about.js 读取 SITE.staff 渲染 -->
+      <div class="staff-grid" id="staffGrid"></div>
+      <p class="privacy-note reveal">🔒 隐私保护说明：姓名仅保留姓氏，联系方式与邮箱不对外展示。如需联系对应负责人，请通过社联办公室（活动中心 203）转接。</p>
+    </div>
+  </section>
+
+  <!-- ================= 品牌活动 ================= -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">BRANDS</span>
+        <h2>三大<em>品牌活动</em></h2>
+        <p class="desc">由社联主办、全校社团共同参与的年度招牌</p>
+      </div>
+      <div class="brand-grid">
+        <div class="brand-card glass-card reveal">
+          <div class="brand-cover">
+            <img src="images/banner/banner1.jpg?v=20261108i" alt="百团大战" loading="lazy">
+            <span class="brand-no">01</span>
+          </div>
+          <div class="brand-body">
+            <h3>「百团大战」纳新季</h3>
+            <p>每年 11 月，17 个社团在中心广场同日开摊，配合线上报名通道，三天吸引数千新生咨询，是全校规模最大的学生活动。</p>
+            <div class="brand-meta"><span>📅 每年 11 月</span><span>📍 中心广场</span></div>
+          </div>
+        </div>
+        <div class="brand-card glass-card reveal" data-delay="2">
+          <div class="brand-cover">
+            <img src="images/activities/act3.jpg?v=20261108i" alt="社团文化节" loading="lazy">
+            <span class="brand-no">02</span>
+          </div>
+          <div class="brand-body">
+            <h3>社团文化节</h3>
+            <p>为期一个月的社团嘉年华：四大主题周轮番上演，40 余场子活动覆盖文艺、科技、体育、公益，累计参与超万人次。</p>
+            <div class="brand-meta"><span>📅 每年 5 月</span><span>📍 全校多点位</span></div>
+          </div>
+        </div>
+        <div class="brand-card glass-card reveal" data-delay="3">
+          <div class="brand-cover">
+            <img src="images/activities/act2.jpg?v=20261108i" alt="迎新晚会" loading="lazy">
+            <span class="brand-no">03</span>
+          </div>
+          <div class="brand-body">
+            <h3>「星河」迎新晚会</h3>
+            <p>各社团节目选拔登台的年度盛会：乐队开场、街舞炸场、汉服压轴，线下大礼堂一票难求，线上直播数万人次观看。</p>
+            <div class="brand-meta"><span>📅 每年 12 月</span><span>📍 大礼堂</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 制度章程 ================= -->
+  <section class="section charter" id="charter">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">CHARTER</span>
+        <h2>社团管理<em>制度章程</em></h2>
+        <p class="desc">《学生社团管理条例（摘录）》——纳新条款即出自本章程</p>
+      </div>
+      <!-- 有序列表：制度条文 -->
+      <ol class="charter-list reveal">
+        <li>
+          <b>注册登记制度</b>
+          <p>社团成立须满 20 名在册成员并提交章程草案，经监察部初审、校团委批准后方可注册，注册有效期为一年。</p>
+        </li>
+        <li>
+          <b>纳新管理制度</b>
+          <p>纳新统一在「百团大战」期间进行；报名表信息仅用于本次招新，须做脱敏展示与保密存档，严禁向第三方泄露。</p>
+        </li>
+        <li>
+          <b>活动审批制度</b>
+          <p>社团活动须提前 5 个工作日在社联线上系统提交申请，涉及场地、用电、外联的须同步报备保卫处与后勤处。</p>
+        </li>
+        <li>
+          <b>经费管理制度</b>
+          <p>社团经费实行「预算 - 审批 - 报销」三审制，单笔超 500 元须经监察部复核；账目每学期末向全体社员公示。</p>
+        </li>
+        <li>
+          <b>星级评定制度</b>
+          <p>每学年 9 月按活动数量与质量、成员满意度、财务规范等指标评定星级（一至五星），星级与下年度活动经费挂钩。</p>
+        </li>
+        <li>
+          <b>年审与退出制度</b>
+          <p>连续一学年未开展活动或年审不合格的社团予以注销整改；社长换届须在监察部监督下完成交接。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 荣誉墙（跨行跨列合并表格） ================= -->
+  <section class="section honors" id="honors">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">HONORS</span>
+        <h2>荣誉<em>墙</em></h2>
+        <p class="desc">年份列与奖项等级列跨行合并（rowspan）、表头与表尾跨列合并（colspan）</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="data-table">
+          <caption class="table-caption">表 4 ｜ 近三年社联及社团主要荣誉（部分）</caption>
+          <thead>
+            <tr>
+              <th scope="col">年份</th>
+              <th scope="col">获奖单位</th>
+              <th scope="col">奖项名称</th>
+              <th scope="col">等级</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 2026：年份列合并 3 行 -->
+            <tr>
+              <td class="td-strong" rowspan="3">2026</td>
+              <td>AI机器人协会</td>
+              <td>RoboMaster 机甲大师区域赛</td>
+              <td>一等奖</td>
+            </tr>
+            <tr>
+              <td>数学建模协会</td>
+              <td>全国大学生数学建模竞赛</td>
+              <td>国家二等奖 × 3</td>
+            </tr>
+            <tr>
+              <td>炫舞门街舞社</td>
+              <td>省高校街舞联赛齐舞组</td>
+              <td>冠军</td>
+            </tr>
+            <!-- 2025：年份列合并 3 行 -->
+            <tr>
+              <td class="td-strong" rowspan="3">2025</td>
+              <td>网络安全协会</td>
+              <td>全国大学生信息安全竞赛</td>
+              <td>区域二等奖</td>
+            </tr>
+            <tr>
+              <td>幻次元动漫Cos社</td>
+              <td>省高校动漫文化节舞台剧</td>
+              <td>银奖</td>
+            </tr>
+            <tr>
+              <td>青年志愿者协会</td>
+              <td>省优秀志愿服务组织</td>
+              <td>省级表彰</td>
+            </tr>
+            <!-- 2024：年份列合并 2 行 -->
+            <tr>
+              <td class="td-strong" rowspan="2">2024</td>
+              <td>学生社团联合会</td>
+              <td>校「十佳学生组织」评选</td>
+              <td>第一名</td>
+            </tr>
+            <tr>
+              <td>流年乐队</td>
+              <td>市大学生原创音乐节</td>
+              <td>最佳人气奖</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <!-- 表尾：跨 4 列合并说明 -->
+            <tr>
+              <td colspan="4">※ 完整荣誉清单见社联办公室存档，共 58 项；星级社团评定结果每学年 9 月公示。</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 发展历程（有序列表时间线） ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">HISTORY</span>
+        <h2>发展<em>历程</em></h2>
+      </div>
+      <!-- 有序列表：发展时间线 -->
+      <ol class="history reveal">
+        <li>
+          <span class="y">2007</span>
+          <div><b>社联成立</b><p>首批 8 个社团加入，办公室设在大学生活动中心 203 室。</p></div>
+        </li>
+        <li>
+          <span class="y">2010</span>
+          <div><b>百团大战品牌创立</b><p>首届「百团大战」纳新季举办，当年新增社员 600 余人。</p></div>
+        </li>
+        <li>
+          <span class="y">2015</span>
+          <div><b>社团文化节升级</b><p>文化节扩展为一个月四大主题日，成为校园文化名片。</p></div>
+        </li>
+        <li>
+          <span class="y">2019</span>
+          <div><b>星级评定体系上线</b><p>社团星级评定与活动经费挂钩，激励社团提质增效。</p></div>
+        </li>
+        <li>
+          <span class="y">2022</span>
+          <div><b>数字化转型</b><p>线上审批、电子社员证、活动数据看板全面启用。</p></div>
+        </li>
+        <li>
+          <span class="y">2026</span>
+          <div><b>17 社团新格局</b><p>纳新人数创十年新高，社联门户网站全新改版上线。</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 常见问题 FAQ ================= -->
+  <section class="section section-alt">
+    <div class="container faq-wrap">
+      <div class="section-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2>常见<em>问题</em></h2>
+        <p class="desc">关于纳新与社团活动，大家最常问的六件事</p>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>一个人可以同时加入几个社团？</summary>
+          <p>可以。学校不限制加入社团的数量，但建议根据自己的时间精力选择 1~2 个深度参与——报名表中可填写第一、第二两个意向社团。</p>
+        </details>
+        <details class="faq-item">
+          <summary>零基础也能加入技术类社团吗？</summary>
+          <p>完全可以。AI机器人协会、网络安全协会、数学建模协会均设有零基础新生培养计划，由老队员一对一带入门；报名时选择「零基础小白」即可。</p>
+        </details>
+        <details class="faq-item">
+          <summary>面试一般考什么？会不会很难？</summary>
+          <p>不同社团形式不同：文艺类多为才艺展示，技术类为上机体验与聊天面谈，公益类为交流面谈。面试主要考察热情与时间投入，不设专业门槛。</p>
+        </details>
+        <details class="faq-item">
+          <summary>加入社团需要交社费吗？</summary>
+          <p>大部分社团免费；个别社团收取 10~30 元/年社费用于器材损耗，均会在纳新现场明确公示，社联严禁任何社团违规收费。</p>
+        </details>
+        <details class="faq-item">
+          <summary>参加社团活动会影响学习吗？</summary>
+          <p>社团活动集中在晚间与周末，报名表中「每周可投入时间」就是为了让社团合理安排任务；星级社团每学期还有「学习互助小组」传统。</p>
+        </details>
+        <details class="faq-item">
+          <summary>如何联系某个社团的负责人？</summary>
+          <p>可在本站「社团大全」查看各社团详情，或到社联办公室（大学生活动中心 203）咨询；负责人的完整联系方式由监察部保密存档，不对外公开。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 到访与联系（联系信息卡，区别于首页的行动号召横幅） ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-card glass-card reveal">
+        <div class="cc-item">
+          <i>📍</i>
+          <div><b>到访</b><span>大学生活动中心 203 室（社联办公室）</span></div>
+        </div>
+        <div class="cc-item">
+          <i>🕐</i>
+          <div><b>值班</b><span>周一至周五 14:00 - 21:00</span></div>
+        </div>
+        <div class="cc-item">
+          <i>📮</i>
+          <div><b>来信</b><span>slunion@example.com</span></div>
+        </div>
+        <div class="cc-item">
+          <i>🚀</i>
+          <div><b>加入</b><span><a href="union.html">社联干事秋季招新进行中 →</a></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 页脚 ================= -->
+  <!-- 页脚：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <footer class="footer" id="siteFooter"></footer>
+
+  <script src="js/data.js?v=20261206i"></script>
+  <script src="js/main.js?v=20261206i"></script>
+  <script src="js/about.js?v=20261206i"></script>
+</body>
+</html>

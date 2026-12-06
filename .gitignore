@@ -1,0 +1,18 @@
+# 工具与会话缓存
+.mimosa/
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地私有资料（不纳入公开仓库）
+_build/
+*.docx
+*.pdf
+
+# 编辑器
+.vscode/
+.idea/

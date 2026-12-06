@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社团大全 - 百团大战 · 学生社团联合会</title>
+  <meta name="description" content="17 大学生社团一览：文化艺术、学术科技、体育竞技、公益实践、兴趣社交，总有一个适合你。">
+  <!-- 外部样式表：全局 + 本页 -->
+  <link rel="stylesheet" href="css/style.css?v=20261206i">
+  <link rel="stylesheet" href="css/clubs.css?v=20261206i">
+</head>
+<body>
+
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <!-- ================= 导航栏 ================= -->
+  <!-- 导航栏：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- ================= 页面横幅 ================= -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs">当前位置：<a href="index.html">首页</a> / 社团大全</p>
+      <h1>17 个社团，<em>总有一个是你的热爱</em></h1>
+      <p class="page-desc">点击分类标签快速筛选，点击卡片查看社团详情与活动相册</p>
+    </div>
+  </section>
+
+  <!-- ================= 分类筛选 + 社团卡片墙 ================= -->
+  <section class="section clubs-main">
+    <div class="container">
+
+      <!-- 工具栏：搜索 + 排序（clubs.js 双向绑定） -->
+      <div class="clubs-toolbar reveal">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="clubSearch" placeholder="搜索社团名称 / 口号 / 标签，如：街舞、机器人、星空…">
+        </div>
+        <div class="sort-box">
+          <label for="clubSort">排序</label>
+          <select id="clubSort">
+            <option value="default">默认（编号）</option>
+            <option value="hot">人气最高 🔥</option>
+            <option value="members">人数最多 👥</option>
+            <option value="founded">成立最早 🏛</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 筛选标签栏（含全部 / 五大分类），由 clubs.js 渲染 -->
+      <div class="filter-bar" id="filterBar"></div>
+
+      <!-- 搜索结果统计 -->
+      <p class="result-count" id="resultCount"></p>
+
+      <!-- 社团卡片墙：由 clubs.js 读取 data.js 渲染 -->
+      <div class="club-grid clubs-grid" id="clubsGrid"></div>
+
+      <p class="empty-tip" id="emptyTip" hidden>没有找到匹配的社团，换个关键词试试？</p>
+    </div>
+  </section>
+
+  <!-- ================= 社团详情弹窗（模态框） =================
+       结构固定，clubs.js 根据点击的社团填充内容 -->
+  <div class="modal-mask" id="clubModal" hidden>
+    <div class="modal glass-card">
+      <button class="modal-close" id="modalClose" title="关闭">✕</button>
+      <div class="modal-banner">
+        <img id="mCover" alt="社团封面">
+        <div class="modal-banner-mask"></div>
+        <div class="modal-head">
+          <span class="cat-chip" id="mCat"></span>
+          <h2 id="mName"></h2>
+          <p class="slogan" id="mSlogan"></p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <!-- 基本信息：成立年份 / 社员人数 / 人气值 -->
+        <div class="m-stats" id="mStats"></div>
+        <p class="m-desc" id="mDesc"></p>
+        <!-- 挂靠/指导单位 -->
+        <p class="m-dept">🏫 <span id="mDept"></span></p>
+        <!-- 社团标签 -->
+        <div class="m-tags" id="mTags"></div>
+        <!-- 活动相册（3 张） -->
+        <h3 class="m-sub">📸 活动相册</h3>
+        <div class="m-album" id="mAlbum"></div>
+        <div class="m-actions">
+          <a class="btn btn-primary" href="join.html">加入这个社团</a>
+          <a class="btn btn-ghost" href="activities.html">看看TA们的活动</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 页脚 ================= -->
+  <!-- 页脚：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <footer class="footer" id="siteFooter"></footer>
+
+  <script src="js/data.js?v=20261206i"></script>
+  <script src="js/main.js?v=20261206i"></script>
+  <script src="js/clubs.js?v=20261206i"></script>
+</body>
+</html>

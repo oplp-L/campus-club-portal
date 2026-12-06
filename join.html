@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>纳新报名 - 百团大战 · 学生社团联合会</title>
+  <meta name="description" content="2026 秋季纳新报名表：填写报名信息，选择意向社团，锁定你的百团大战席位。">
+  <!-- 外部样式表：全局 + 本页 -->
+  <link rel="stylesheet" href="css/style.css?v=20261206i">
+  <link rel="stylesheet" href="css/join.css?v=20261206i">
+</head>
+<body>
+
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <!-- ================= 导航栏 ================= -->
+  <!-- 导航栏：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- ================= 页面横幅 ================= -->
+  <section class="page-hero page-hero--orange">
+    <div class="container">
+      <p class="crumbs">当前位置：<a href="index.html">首页</a> / 纳新报名</p>
+      <h1>2026 秋季纳新，<em>报名通道已开启</em></h1>
+      <p class="page-desc">线上报名时间：11 月 10 日 — 11 月 30 日 ｜ 现场纳新：11 月 12 日 — 14 日 · 中心广场</p>
+    </div>
+  </section>
+
+  <!-- ================= 纳新流程（有序列表） ================= -->
+  <section class="section join-steps">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">HOW TO JOIN</span>
+        <h2>四步入团，<em>超简单</em></h2>
+      </div>
+      <!-- 有序列表：CSS 计数器绘制步骤圆徽 -->
+      <ol class="steps reveal">
+        <li>
+          <b>填写报名表</b>
+          <span>线上提交或「百团大战」现场扫码填写，一人可报第一、第二共两个意向社团</span>
+        </li>
+        <li>
+          <b>等待面试通知</b>
+          <span>提交后 3 个工作日内，社团负责人将短信 / 邮件通知面试安排</span>
+        </li>
+        <li>
+          <b>参加社团面试</b>
+          <span>不同社团形式各异：才艺展示、技能体验、聊天面谈，放轻松就好</span>
+        </li>
+        <li>
+          <b>录取办理入团</b>
+          <span>名单公示后到社联办公室（活动中心 203）领取社员证，正式入列</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 纳新时间安排表（单元格跨行跨列合并） ================= -->
+  <section class="section schedule">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">SCHEDULE</span>
+        <h2>现场纳新 &amp; 面试<em>时间安排</em></h2>
+        <p class="desc">日期列跨行合并、场地列跨行合并、表尾说明行跨列合并（rowspan / colspan 综合运用）</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="data-table">
+          <caption class="table-caption">表 1 ｜ 2026「百团大战」纳新时间安排表</caption>
+          <thead>
+            <tr>
+              <th scope="col">日期</th>
+              <th scope="col">时间</th>
+              <th scope="col">面试场地</th>
+              <th scope="col">社团类别</th>
+              <th scope="col">参与社团</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 11月12日：日期单元格向下合并 3 行 -->
+            <tr>
+              <td class="td-strong" rowspan="3">11 月 12 日<br><small>星期四</small></td>
+              <td>上午 09:00 - 12:00</td>
+              <td rowspan="2">中心广场 A 区</td>
+              <td>文化艺术</td>
+              <td>光影摄影协会、炫舞门街舞社、流年乐队、汉服社、书法社、动漫Cos社</td>
+            </tr>
+            <tr>
+              <td>下午 14:00 - 17:00</td>
+              <td>体育竞技</td>
+              <td>灌篮篮球社、疾风羽毛球社、电竞社</td>
+            </tr>
+            <tr>
+              <td>晚上 19:00 - 21:00</td>
+              <td>活动中心多功能厅</td>
+              <td>兴趣社交</td>
+              <td>谜之屋桌游推理社、星野天文社</td>
+            </tr>
+            <!-- 11月13日：日期向下合并 2 行 -->
+            <tr>
+              <td class="td-strong" rowspan="2">11 月 13 日<br><small>星期五</small></td>
+              <td>上午 09:00 - 12:00</td>
+              <td rowspan="2">实验楼 B203</td>
+              <td>学术科技</td>
+              <td>AI机器人协会、网络安全协会、数学建模协会、疯狂英语协会</td>
+            </tr>
+            <tr>
+              <td>下午 14:00 - 17:00</td>
+              <td>学术科技</td>
+              <td>上机体验环节（CTF 入门 / 建模体验赛 / 机器人操控）</td>
+            </tr>
+            <!-- 11月14日：公益实践专场 -->
+            <tr>
+              <td class="td-strong">11 月 14 日<br><small>星期六</small></td>
+              <td>下午 14:00 - 17:00</td>
+              <td>活动中心 203</td>
+              <td>公益实践</td>
+              <td>青年志愿者协会、绿野环保协会（志愿服务理念交流）</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <!-- 表尾说明行：跨 5 列合并 -->
+            <tr>
+              <td colspan="5">※ 面试通过名单将于 12 月 2 日 18:00 在社联公众号及本站「活动风采」页统一公布，敬请留意。</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 报名表单（本页核心） ================= -->
+  <section class="section form-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">SIGN UP</span>
+        <h2>社团<em>报名表</em></h2>
+        <p class="desc">带 <em class="req">*</em> 为必填项，共 5 组 23 项信息（JavaScript 前端校验，表单数据不会上传或存储）；想成为管理社团的干事？走 <a href="union.html" style="color:var(--c-tech);font-weight:700">社联招新通道</a></p>
+      </div>
+
+      <form class="join-form glass-card reveal" id="joinForm" novalidate>
+        <!-- ---------- ① 账号信息 ---------- -->
+        <fieldset>
+          <legend>🔐 账号信息</legend>
+          <div class="form-grid">
+            <div class="form-item">
+              <label for="stuId"><em class="req">*</em> 学号（登录账号）</label>
+              <input type="text" id="stuId" name="stuId" placeholder="请输入 8 - 12 位学号" maxlength="12">
+              <p class="err" id="err-stuId"></p>
+            </div>
+            <div class="form-item">
+              <label for="realName"><em class="req">*</em> 姓名</label>
+              <input type="text" id="realName" name="realName" placeholder="请输入真实姓名" maxlength="20">
+              <p class="err" id="err-realName"></p>
+            </div>
+            <div class="form-item">
+              <label for="pwd"><em class="req">*</em> 设置密码</label>
+              <input type="password" id="pwd" name="pwd" placeholder="至少 6 位，建议字母 + 数字组合">
+              <p class="err" id="err-pwd"></p>
+            </div>
+            <div class="form-item">
+              <label for="pwd2"><em class="req">*</em> 确认密码</label>
+              <input type="password" id="pwd2" name="pwd2" placeholder="请再次输入密码">
+              <p class="err" id="err-pwd2"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ---------- ② 基本信息 ---------- -->
+        <fieldset>
+          <legend>👤 基本信息</legend>
+          <div class="form-grid">
+            <!-- 单选按钮：性别 -->
+            <div class="form-item">
+              <label><em class="req">*</em> 性别</label>
+              <div class="radio-group" id="genderGroup">
+                <label class="choice"><input type="radio" name="gender" value="男"> ♂ 男</label>
+                <label class="choice"><input type="radio" name="gender" value="女"> ♀ 女</label>
+                <label class="choice"><input type="radio" name="gender" value="保密"> 🔒 保密</label>
+              </div>
+              <p class="err" id="err-gender"></p>
+            </div>
+            <!-- 日期选择：出生日期 -->
+            <div class="form-item">
+              <label for="birth">出生日期（选填）</label>
+              <input type="date" id="birth" name="birth">
+              <p class="err" id="err-birth"></p>
+            </div>
+            <!-- 下拉选择框：学院 -->
+            <div class="form-item">
+              <label for="college"><em class="req">*</em> 所在学院</label>
+              <select id="college" name="college">
+                <option value="">— 请选择学院 —</option>
+                <option>计算机与人工智能学院</option>
+                <option>经济管理学院</option>
+                <option>外国语学院</option>
+                <option>艺术设计学院</option>
+                <option>机械与电气工程学院</option>
+                <option>土木水利学院</option>
+              </select>
+              <p class="err" id="err-college"></p>
+            </div>
+            <!-- 下拉选择框：年级 -->
+            <div class="form-item">
+              <label for="grade"><em class="req">*</em> 年级</label>
+              <select id="grade" name="grade">
+                <option value="">— 请选择年级 —</option>
+                <option>2026 级（新生）</option>
+                <option>2025 级</option>
+                <option>2024 级</option>
+                <option>2023 级</option>
+              </select>
+              <p class="err" id="err-grade"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ---------- ③ 联系方式 ---------- -->
+        <fieldset>
+          <legend>📱 联系方式</legend>
+          <div class="form-grid">
+            <div class="form-item">
+              <label for="phone"><em class="req">*</em> 手机号码</label>
+              <input type="text" id="phone" name="phone" placeholder="11 位手机号，面试通知将发送至此" maxlength="11">
+              <p class="err" id="err-phone"></p>
+            </div>
+            <div class="form-item">
+              <label for="qq"><em class="req">*</em> QQ 号</label>
+              <input type="text" id="qq" name="qq" placeholder="5 - 12 位数字，用于加入社团群" maxlength="12">
+              <p class="err" id="err-qq"></p>
+            </div>
+            <div class="form-item">
+              <label for="wechat">微信号（选填）</label>
+              <input type="text" id="wechat" name="wechat" placeholder="不填写则默认同 QQ 号" maxlength="20">
+              <p class="err" id="err-wechat"></p>
+            </div>
+            <div class="form-item">
+              <label for="dorm">宿舍楼栋（选填）</label>
+              <input type="text" id="dorm" name="dorm" placeholder="如：梅园 3 栋 520（方便活动物料送达）" maxlength="20">
+              <p class="err" id="err-dorm"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ---------- ④ 意向与安排 ---------- -->
+        <fieldset>
+          <legend>🎯 意向与安排</legend>
+          <div class="form-grid">
+            <!-- 下拉选择框：第一意向社团（选项由 join.js 从 data.js 读取生成） -->
+            <div class="form-item">
+              <label for="club"><em class="req">*</em> 第一意向社团</label>
+              <select id="club" name="club">
+                <option value="">— 请选择意向社团 —</option>
+              </select>
+              <p class="err" id="err-club"></p>
+            </div>
+            <!-- 下拉选择框：第二意向社团（选填，可服从调剂） -->
+            <div class="form-item">
+              <label for="club2">第二意向社团（选填）</label>
+              <select id="club2" name="club2">
+                <option value="">— 不填写 —</option>
+              </select>
+              <p class="err" id="err-club2"></p>
+            </div>
+            <!-- 单选：基础情况 -->
+            <div class="form-item">
+              <label><em class="req">*</em> 相关基础</label>
+              <div class="radio-group" id="levelGroup">
+                <label class="choice"><input type="radio" name="level" value="零基础小白"> 🌱 零基础小白</label>
+                <label class="choice"><input type="radio" name="level" value="有相关经验"> 🚀 有相关经验</label>
+              </div>
+              <p class="err" id="err-level"></p>
+            </div>
+            <!-- 单选：是否服从调剂 -->
+            <div class="form-item">
+              <label><em class="req">*</em> 是否服从调剂</label>
+              <div class="radio-group" id="adjustGroup">
+                <label class="choice"><input type="radio" name="adjust" value="服从调剂"> ✅ 服从调剂</label>
+                <label class="choice"><input type="radio" name="adjust" value="不服从"> ❌ 不服从</label>
+              </div>
+              <p class="err" id="err-adjust"></p>
+            </div>
+            <!-- 下拉：每周可投入时间 -->
+            <div class="form-item">
+              <label for="hours"><em class="req">*</em> 每周可投入时间</label>
+              <select id="hours" name="hours">
+                <option value="">— 请选择 —</option>
+                <option>3 小时以内</option>
+                <option>3 - 5 小时</option>
+                <option>5 - 10 小时</option>
+                <option>10 小时以上</option>
+              </select>
+              <p class="err" id="err-hours"></p>
+            </div>
+          </div>
+          <!-- 复选框：了解渠道（选填） -->
+          <div class="form-item">
+            <label>你是从哪里了解到我们的？（可多选，选填）</label>
+            <div class="check-group" id="channelGroup">
+              <label class="choice"><input type="checkbox" name="channel" value="社团公众号"> 📱 社团公众号</label>
+              <label class="choice"><input type="checkbox" name="channel" value="学长学姐推荐"> 🧑‍🤝‍🧑 学长学姐推荐</label>
+              <label class="choice"><input type="checkbox" name="channel" value="百团大战现场"> ⛺ 百团大战现场</label>
+              <label class="choice"><input type="checkbox" name="channel" value="校园海报"> 🪧 校园海报</label>
+            </div>
+            <p class="err" id="err-channel"></p>
+          </div>
+        </fieldset>
+
+        <!-- ---------- ⑤ 兴趣与自我介绍 ---------- -->
+        <fieldset>
+          <legend>✨ 兴趣与自我介绍</legend>
+
+          <!-- 复选框：兴趣方向（至少选一项） -->
+          <div class="form-item">
+            <label><em class="req">*</em> 感兴趣的方向（可多选）</label>
+            <div class="check-group" id="interestGroup">
+              <label class="choice"><input type="checkbox" name="interest" value="舞台表演"> 🎤 舞台表演</label>
+              <label class="choice"><input type="checkbox" name="interest" value="竞赛竞技"> 🏆 竞赛竞技</label>
+              <label class="choice"><input type="checkbox" name="interest" value="技术钻研"> 💻 技术钻研</label>
+              <label class="choice"><input type="checkbox" name="interest" value="公益服务"> 🌱 公益服务</label>
+              <label class="choice"><input type="checkbox" name="interest" value="组织策划"> 📋 组织策划</label>
+              <label class="choice"><input type="checkbox" name="interest" value="摄影剪辑"> 🎬 摄影剪辑</label>
+              <label class="choice"><input type="checkbox" name="interest" value="文案宣传"> ✍️ 文案宣传</label>
+              <label class="choice"><input type="checkbox" name="interest" value="后勤保障"> 🧰 后勤保障</label>
+            </div>
+            <p class="err" id="err-interest"></p>
+          </div>
+
+          <!-- 文件上传：个人照片或作品 -->
+          <div class="form-item">
+            <label for="avatar">📷 上传个人照片 / 代表作（选填，jpg/png，≤ 5MB）</label>
+            <div class="file-row">
+              <label class="file-btn" for="avatar">📂 选择文件</label>
+              <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" hidden>
+              <span class="file-name" id="fileName">未选择任何文件</span>
+              <!-- FileReader 本地预览缩略图 -->
+              <img class="file-preview" id="filePreview" alt="照片预览" hidden>
+            </div>
+            <p class="err" id="err-avatar"></p>
+          </div>
+
+          <!-- URL 输入：作品集链接 -->
+          <div class="form-item">
+            <label for="workurl">🔗 作品集 / 主页链接（选填）</label>
+            <input type="url" id="workurl" name="workurl" placeholder="如 B 站主页、网盘相册、GitHub 等，以 http(s):// 开头">
+            <p class="err" id="err-workurl"></p>
+          </div>
+
+          <!-- 多行文本域：自我介绍 -->
+          <div class="form-item">
+            <label for="intro"><em class="req">*</em> 自我介绍</label>
+            <textarea id="intro" name="intro" rows="5" maxlength="300"
+                      placeholder="简单介绍自己的兴趣特长、想加入的理由、能为社团带来什么……（10 - 300 字）"></textarea>
+            <div class="intro-foot">
+              <p class="err" id="err-intro"></p>
+              <span class="word-count"><b id="wordCount">0</b> / 300</span>
+            </div>
+          </div>
+
+          <!-- 复选框：条款同意 -->
+          <div class="form-item agree-row">
+            <label class="choice agree">
+              <input type="checkbox" id="agree" name="agree">
+              我已阅读并同意 <a href="about.html#charter" target="_blank">《社团纳新条款》</a>，理解面试安排并服从调剂
+            </label>
+            <p class="err" id="err-agree"></p>
+          </div>
+        </fieldset>
+
+        <!-- ---------- 操作按钮：提交 + 重置 ---------- -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">🚀 提交报名</button>
+          <button type="reset" class="btn btn-ghost" id="resetBtn">↺ 重置表单</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= 提交成功弹窗 ================= -->
+  <div class="modal-mask" id="okModal" hidden>
+    <div class="modal ok-modal glass-card">
+      <div class="ok-icon">🎉</div>
+      <h2>报名提交成功！</h2>
+      <p id="okInfo"></p>
+      <div class="ok-no" id="okNo"></div>
+      <p class="ok-tip">关闭弹窗后表单将自动清零；请保持手机畅通，3 个工作日内社团负责人将联系你安排面试。报名编号请截图留存，面试时出示。</p>
+      <div class="m-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="clubs.html">再逛逛社团</a>
+        <button class="btn btn-ghost" id="okClose">好的</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 页脚 ================= -->
+  <!-- 页脚：公共组件，由 js/main.js 统一注入（全站一致，避免重复代码） -->
+  <footer class="footer" id="siteFooter"></footer>
+
+  <script src="js/data.js?v=20261206i"></script>
+  <script src="js/main.js?v=20261206i"></script>
+  <script src="js/join.js?v=20261206i"></script>
+</body>
+</html>
