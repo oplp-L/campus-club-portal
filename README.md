@@ -6,6 +6,18 @@
 
 > 说明：站内的社团、活动、人员均为虚构或脱敏数据，不包含真实个人信息。所有表单均为纯前端演示，不会向任何服务器发送或存储数据。
 
+## 页面预览
+
+> 以下截图来自本地实际运行效果，桌面端 1440 × 900，未做额外美化。
+
+| 首页首屏 | 五大门派分类 |
+| --- | --- |
+| ![首页首屏](docs/screenshots/home-hero.webp) | ![五大门派分类](docs/screenshots/home-stats.webp) |
+| **社团大全** | **社团详情弹窗** |
+| ![社团大全](docs/screenshots/clubs.webp) | ![社团详情弹窗](docs/screenshots/club-modal.webp) |
+| **纳新报名** | **精彩瞬间** |
+| ![纳新报名](docs/screenshots/join.webp) | ![精彩瞬间](docs/screenshots/gallery.webp) |
+
 ## 功能特性
 
 - 全屏自动轮播、无缝滚动公告、数字增长看板
@@ -70,6 +82,7 @@
 │   └── gallery.js
 ├── images/                # 轮播、社团封面、活动、图库
 ├── video/promo.mp4        # 本地宣传片
+├── docs/screenshots/      # README 页面预览截图
 ├── README.md
 └── .gitignore
 ```
